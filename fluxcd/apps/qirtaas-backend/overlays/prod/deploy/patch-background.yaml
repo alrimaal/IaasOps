@@ -7,9 +7,21 @@ metadata:
 spec:
   template:
     spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: qirtaas-background
+              topologyKey: kubernetes.io/hostname
       containers:
         - name: qirtaas-background
           image: ghcr.io/alrimaal/qirtaas-background:0.2.12 # {"$imagepolicy": "default:qirtaas-background"}
+          resources:
+            requests:
+              memory: "512Mi"
+            limits:
+              memory: "1Gi"
           envFrom:
             - configMapRef:
                 name: qirtaas-config

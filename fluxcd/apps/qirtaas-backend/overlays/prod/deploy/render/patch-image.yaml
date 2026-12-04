@@ -8,9 +8,21 @@ spec:
   replicas: 2
   template:
     spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: qirtaas-render
+              topologyKey: kubernetes.io/hostname
       containers:
         - name: qirtaas-render
           image: ghcr.io/alrimaal/qirtaas-render:0.2.12 # {"$imagepolicy": "default:qirtaas-render"}
+          resources:
+            requests:
+              memory: "1Gi"
+            limits:
+              memory: "1.5Gi"
           envFrom:
             - secretRef:
                 name: qirtaas-secrets
