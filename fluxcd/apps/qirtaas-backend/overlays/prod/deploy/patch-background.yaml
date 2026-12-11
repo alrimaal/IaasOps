@@ -16,7 +16,7 @@ spec:
               topologyKey: kubernetes.io/hostname
       containers:
         - name: qirtaas-background
-          image: ghcr.io/alrimaal/qirtaas-background:0.2.12 # {"$imagepolicy": "default:qirtaas-background"}
+          image: ghcr.io/alrimaal/qirtaas-background:0.2.13 # {"$imagepolicy": "default:qirtaas-background"}
           resources:
             requests:
               memory: "512Mi"
