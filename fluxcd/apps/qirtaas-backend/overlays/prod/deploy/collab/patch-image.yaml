@@ -10,7 +10,7 @@ spec:
     spec:
       containers:
         - name: qirtaas-collab
-          image: ghcr.io/alrimaal/qirtaas-collab:0.7.2 # {"$imagepolicy": "default:qirtaas-collab"}
+          image: ghcr.io/alrimaal/qirtaas-collab:0.7.3 # {"$imagepolicy": "default:qirtaas-collab"}
           envFrom:
             - secretRef:
                 name: qirtaas-collab-secrets-prod
